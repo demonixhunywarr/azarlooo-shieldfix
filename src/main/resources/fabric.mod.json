@@ -1,30 +1,20 @@
 {
   "schemaVersion": 1,
   "id": "azarlooos_shieldfix",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "name": "azarlooo's shieldfix",
-  "description": "Lower shield view and an automatic shield ready bar. Just right click. Client side only.",
+  "description": "Removes the shield delay: right click and you block at once. Install where the world is hosted.",
   "authors": [
     "azarlooo"
   ],
   "icon": "assets/azarlooos_shieldfix/icon.png",
-  "environment": "client",
-  "entrypoints": {
-    "client": [
-      "azarlooo.shieldfix.ShieldFix"
-    ],
-    "ukulib": [
-      "azarlooo.shieldfix.ShieldFixUkulib"
-    ]
-  },
+  "environment": "*",
   "mixins": [
     "azarlooos_shieldfix.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",
-    "java": ">=21",
-    "fabric-api": "*",
-    "ukulib": "*"
+    "java": ">=21"
   }
 }
