@@ -17,3 +17,8 @@ jobs:
         with:
           name: azarlooos-shieldfix
           path: build/libs/*.jar
+      - run: |
+          mkdir -p run && echo eula=true > run/eula.txt
+          timeout 420 gradle runServer --no-daemon --args=nogui -Dmixin.debug.export=true > boot.log 2>&1 < <(sleep 240; echo stop) || true
+          grep -nE "Done \(|BlocksAttacks|shieldfix|Mixin|Exception|FAILED|BUILD" boot.log | head -40
+          grep -q "Done (" boot.log
